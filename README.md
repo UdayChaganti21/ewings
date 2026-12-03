@@ -27,3 +27,12 @@ npm run dev
 - TypeScript
 - React
 - Tailwind CSS
+
+## Supabase deployment
+
+The counselling form inserts directly from the browser into `public.counselling_leads`.
+Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` as build-time environment
+variables on your hosting provider, using the Supabase project that contains this
+table, then redeploy. The publishable key is intended for browser use; never use a
+service-role key in a `VITE_` variable. The target project must also have the table
+and its anonymous `INSERT` policy configured.

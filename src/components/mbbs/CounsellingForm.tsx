@@ -44,11 +44,19 @@ export function CounsellingForm({ onDone }: { onDone?: () => void }) {
       return;
     }
     setBusy(true);
-    const { error: dbError } = await supabase.from("counselling_leads").insert(parsed.data);
-    setBusy(false);
-    if (dbError) {
+    try {
+      const { error: dbError } = await supabase.from("counselling_leads").insert(parsed.data);
+      if (dbError) {
+        console.error("[CounsellingForm] Supabase insert failed", dbError);
+        setError("Could not submit right now. Please try again.");
+        return;
+      }
+    } catch (submitError) {
+      console.error("[CounsellingForm] Could not submit counselling lead", submitError);
       setError("Could not submit right now. Please try again.");
       return;
+    } finally {
+      setBusy(false);
     }
     setSent(true);
     toast.success("Thank you! Our counselor will call you shortly.");
